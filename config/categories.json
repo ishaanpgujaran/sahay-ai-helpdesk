@@ -3,17 +3,17 @@
     {
       "id": "network_vpn",
       "label": "Network > VPN",
-      "keywords": ["vpn", "network", "connection", "disconnect", "internet", "wifi", "wi-fi", "proxy", "tunnel", "remote access"]
+      "keywords": ["vpn", "network", "connection", "disconnect", "internet", "wifi", "wi-fi", "proxy", "tunnel", "remote access", "macbook", "disconnecting"]
     },
     {
       "id": "account_password",
       "label": "Account > Password",
-      "keywords": ["password", "account", "locked", "login", "sign in", "signin", "forgot", "reset", "credentials", "access denied", "authentication", "2fa", "mfa", "otp"]
+      "keywords": ["password", "account", "locked", "login", "sign in", "signin", "forgot", "reset", "credentials", "access denied", "authentication", "2fa", "mfa", "otp", "locked out"]
     },
     {
       "id": "email_outlook",
       "label": "Email > Outlook",
-      "keywords": ["email", "outlook", "mail", "sync", "inbox", "calendar", "attachment", "smtp", "imap", "exchange", "mailbox"]
+      "keywords": ["email", "outlook", "mail", "sync", "inbox", "calendar", "attachment", "smtp", "imap", "exchange", "mailbox", "syncing"]
     },
     {
       "id": "software_request",
@@ -23,22 +23,22 @@
     {
       "id": "device_performance",
       "label": "Device > Performance",
-      "keywords": ["slow", "very slow", "running slow", "performance", "lagging", "lag", "hanging", "freeze", "freezing", "crash", "cpu", "memory", "ram", "disk space", "laptop running", "computer slow", "speed issue", "takes forever", "opening applications", "sluggish", "unresponsive"]
+      "keywords": ["slow", "very slow", "running slow", "performance", "lagging", "lag", "hanging", "freeze", "freezing", "crash", "cpu", "memory", "ram", "disk space", "laptop running", "computer slow", "speed issue", "takes forever", "opening applications", "sluggish", "unresponsive", "chal raha hai", "bahut slow", "dheema"]
     },
     {
       "id": "hardware_damage",
       "label": "Hardware > Damage",
-      "keywords": ["damage", "broken", "screen", "cracked", "physical", "hardware", "keyboard", "mouse", "charger", "battery", "monitor", "port", "usb", "headphone", "speaker"]
+      "keywords": ["damage", "broken", "screen", "cracked", "physical", "hardware", "keyboard", "mouse", "charger", "battery", "monitor", "port", "usb", "headphone", "speaker", "spill", "spilled", "coffee", "liquid", "flickering"]
     },
     {
       "id": "printing",
       "label": "Printing",
-      "keywords": ["print", "printer", "printing", "paper", "scan", "scanner", "toner", "ink", "copier", "queue", "spooler"]
+      "keywords": ["print", "printer", "printing", "paper", "scan", "scanner", "toner", "ink", "copier", "queue", "spooler", "floor 3", "floor3", "fl3-prn-01"]
     },
     {
       "id": "collaboration_teams",
       "label": "Collaboration > Teams",
-      "keywords": ["teams", "microsoft teams", "audio issue", "video meeting", "teams meeting", "teams call", "microphone not working", "camera issue", "screen share", "teams chat", "collaboration teams", "zoom meeting", "webex meeting", "teams audio", "teams video", "teams microphone", "microphone"]
+      "keywords": ["teams", "microsoft teams", "audio issue", "video meeting", "teams meeting", "teams call", "microphone not working", "camera issue", "screen share", "teams chat", "collaboration teams", "zoom meeting", "webex meeting", "teams audio", "teams video", "teams microphone", "microphone", "mic"]
     },
     {
       "id": "other",
