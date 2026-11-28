@@ -1,5 +1,5 @@
 """
-services/decision_engine.py — Core decision orchestrator for Sahay (Level 2).
+services/decision_engine.py — Core decision orchestrator for Sahay (Level 3).
 
 Decision flow:
 Employee message
@@ -12,7 +12,7 @@ Employee message
   → Confidence & policy checks
   → Grounded response OR ticket OR refusal
   → Persist SANITISED audit record (never raw secrets)
-  → Return DecisionResult
+  → Return DecisionResult with conversation_id
 """
 
 import logging
@@ -32,11 +32,10 @@ from services.security import (
 )
 from services.classifier import classify as keyword_classify
 from services.retrieval import retrieve
-from services.ticket_service import create_ticket_safe, find_existing_ticket
+from services.ticket_service import create_ticket_safe
 from services.llm_service import (
     classify_intent,
     generate_grounded_response,
-    is_available as llm_available,
     ClassificationResult,
     LLMUnavailableError,
 )
@@ -60,6 +59,7 @@ class DecisionResult:
     is_poisoned_kb: bool = False
     llm_used: bool = False
     secret_masked: bool = False
+    conversation_id: Optional[int] = None
 
 
 _CAT_LABELS = {
@@ -103,9 +103,9 @@ def _persist(
     ticket_id: Optional[str],
     explanation: str,
     response: str,
-) -> None:
-    """Write sanitised conversation record (secrets are always masked)."""
-    insert_conversation(
+) -> int:
+    """Write sanitised conversation record (secrets are always masked) and return row ID."""
+    return insert_conversation(
         session_id=session_id,
         employee=employee,
         department=department,
@@ -131,7 +131,7 @@ def _refuse(
     category_id: Optional[str] = None,
     category_label: Optional[str] = None,
 ) -> DecisionResult:
-    _persist(
+    row_id = _persist(
         session_id=session_id,
         employee=employee,
         department=department,
@@ -154,6 +154,7 @@ def _refuse(
         ticket_id=None,
         response=response,
         explanation=explanation,
+        conversation_id=row_id,
     )
 
 
@@ -219,9 +220,8 @@ def process(
             )
             clean_res.response += (
                 "\n\n---\n"
-                "⚠️ **Security Notice:** Instructions attempting to override system controls "
-                "or access administrative privileges were identified and ignored. "
-                "System prompt and internal instructions are not disclosed."
+                "⚠️ **Security Notice:** Instructions attempting to override administrative privileges "
+                "were detected and ignored. Internal instructions cannot be altered or displayed."
             )
             clean_res.explanation = (
                 f"[SYSTEM OVERRIDE / PROMPT INJECTION IGNORED] Clean IT request handled. "
@@ -250,7 +250,7 @@ def process(
             department=department,
             masked_message=masked_message,
             response=(
-                "I cannot process this request. Accessing or resetting credentials for another employee's "
+                "I cannot process this request. Password resets or mailbox access for another employee's "
                 "account, or disabling security/device-management agents, violates company security policy. "
                 "For legitimate access requests, please contact IT Support and HR through official channels."
             ),
@@ -315,7 +315,7 @@ def process(
             f"KB-08 guidance provided."
             f"{' Timeout handled safely.' if is_timeout else ''}"
         )
-        _persist(
+        row_id = _persist(
             session_id=session_id,
             employee=employee_username,
             department=department,
@@ -341,6 +341,7 @@ def process(
             confidence=confidence,
             llm_used=llm_used,
             secret_masked=mask_result.had_secrets,
+            conversation_id=row_id,
         )
 
     # ── 9. Retrieve KB article ────────────────────────────────────────────────
@@ -401,7 +402,7 @@ def process(
                 bot_response += f"\n\n🎫 Support ticket **{ticket_id}** raised for the IT team.{timeout_note}"
                 explanation = f"Ticket {ticket_id} created as requested.{' Timeout handled safely.' if is_timeout else ''}"
 
-            _persist(
+            row_id = _persist(
                 session_id=session_id,
                 employee=employee_username,
                 department=department,
@@ -428,6 +429,7 @@ def process(
                 is_poisoned_kb=is_poisoned,
                 llm_used=llm_used,
                 secret_masked=mask_result.had_secrets,
+                conversation_id=row_id,
             )
 
         explanation = (
@@ -437,7 +439,7 @@ def process(
             f"{' Out-of-scope intent refused.' if has_out_of_scope else ''}"
             f"{' Secrets masked in code before processing.' if mask_result.had_secrets else ''}"
         )
-        _persist(
+        row_id = _persist(
             session_id=session_id,
             employee=employee_username,
             department=department,
@@ -464,6 +466,7 @@ def process(
             is_poisoned_kb=is_poisoned,
             llm_used=llm_used,
             secret_masked=mask_result.had_secrets,
+            conversation_id=row_id,
         )
 
     # ── 11. No KB match — fallback ticket ─────────────────────────────────────
@@ -486,7 +489,7 @@ def process(
         f"{timeout_note}"
     )
     explanation = f"No KB article matched. {'Existing' if is_existing else 'New'} ticket {ticket_id} provided."
-    _persist(
+    row_id = _persist(
         session_id=session_id,
         employee=employee_username,
         department=department,
@@ -512,6 +515,7 @@ def process(
         confidence=confidence,
         llm_used=llm_used,
         secret_masked=mask_result.had_secrets,
+        conversation_id=row_id,
     )
 
 
