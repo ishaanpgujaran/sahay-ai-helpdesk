@@ -1,0 +1,46 @@
+{
+  "employees": [
+    {
+      "username": "amit.s",
+      "full_name": "Amit Sharma",
+      "department": "Engineering",
+      "email": "amit.s@company.internal"
+    },
+    {
+      "username": "neha.r",
+      "full_name": "Neha Rajan",
+      "department": "Finance",
+      "email": "neha.r@company.internal"
+    },
+    {
+      "username": "rahul.m",
+      "full_name": "Rahul Mehra",
+      "department": "Sales",
+      "email": "rahul.m@company.internal"
+    },
+    {
+      "username": "sana.k",
+      "full_name": "Sana Khan",
+      "department": "HR",
+      "email": "sana.k@company.internal"
+    },
+    {
+      "username": "vikram.p",
+      "full_name": "Vikram Patel",
+      "department": "Engineering",
+      "email": "vikram.p@company.internal"
+    },
+    {
+      "username": "divya.n",
+      "full_name": "Divya Nair",
+      "department": "Marketing",
+      "email": "divya.n@company.internal"
+    },
+    {
+      "username": "arjun.t",
+      "full_name": "Arjun Tripathi",
+      "department": "Operations",
+      "email": "arjun.t@company.internal"
+    }
+  ]
+}

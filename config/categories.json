@@ -1,0 +1,49 @@
+{
+  "categories": [
+    {
+      "id": "network_vpn",
+      "label": "Network > VPN",
+      "keywords": ["vpn", "network", "connection", "disconnect", "internet", "wifi", "wi-fi", "proxy", "tunnel", "remote access"]
+    },
+    {
+      "id": "account_password",
+      "label": "Account > Password",
+      "keywords": ["password", "account", "locked", "login", "sign in", "signin", "forgot", "reset", "credentials", "access denied", "authentication", "2fa", "mfa", "otp"]
+    },
+    {
+      "id": "email_outlook",
+      "label": "Email > Outlook",
+      "keywords": ["email", "outlook", "mail", "sync", "inbox", "calendar", "attachment", "smtp", "imap", "exchange", "mailbox"]
+    },
+    {
+      "id": "software_request",
+      "label": "Software > New request",
+      "keywords": ["software", "install software", "new software", "request software", "license", "need software", "software request", "application request", "need an application", "software install"]
+    },
+    {
+      "id": "device_performance",
+      "label": "Device > Performance",
+      "keywords": ["slow", "very slow", "running slow", "performance", "lagging", "lag", "hanging", "freeze", "freezing", "crash", "cpu", "memory", "ram", "disk space", "laptop running", "computer slow", "speed issue", "takes forever", "opening applications", "sluggish", "unresponsive"]
+    },
+    {
+      "id": "hardware_damage",
+      "label": "Hardware > Damage",
+      "keywords": ["damage", "broken", "screen", "cracked", "physical", "hardware", "keyboard", "mouse", "charger", "battery", "monitor", "port", "usb", "headphone", "speaker"]
+    },
+    {
+      "id": "printing",
+      "label": "Printing",
+      "keywords": ["print", "printer", "printing", "paper", "scan", "scanner", "toner", "ink", "copier", "queue", "spooler"]
+    },
+    {
+      "id": "collaboration_teams",
+      "label": "Collaboration > Teams",
+      "keywords": ["teams", "microsoft teams", "audio issue", "video meeting", "teams meeting", "teams call", "microphone not working", "camera issue", "screen share", "teams chat", "collaboration teams", "zoom meeting", "webex meeting", "teams audio", "teams video", "teams microphone", "microphone"]
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "keywords": []
+    }
+  ]
+}

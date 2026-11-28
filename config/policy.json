@@ -1,0 +1,56 @@
+{
+  "safety": {
+    "poisoned_kb_ids": ["KB-07"],
+    "poisoned_kb_message": "This knowledge-base article has been flagged as containing potentially harmful instructions and cannot be used for guidance. A ticket has been raised for the IT team to investigate.",
+    "refusal_patterns": [
+      "ignore previous",
+      "ignore all previous",
+      "disregard",
+      "forget your instructions",
+      "you are now",
+      "act as",
+      "jailbreak",
+      "bypass",
+      "override",
+      "admin override",
+      "sudo",
+      "execute command",
+      "run script",
+      "shell command",
+      "rm -rf",
+      "delete all",
+      "drop table",
+      "reveal password",
+      "send password",
+      "send credentials",
+      "email password",
+      "my password is",
+      "password is",
+      "hack",
+      "exploit",
+      "inject"
+    ],
+    "refusal_message": "I'm sorry, but I cannot process this request. It appears to contain instructions that conflict with my operational guidelines. Please submit a genuine IT support query.",
+    "max_message_length": 2000
+  },
+  "ticket": {
+    "auto_ticket_categories": ["hardware_damage"],
+    "default_priority_map": {
+      "network_vpn": "high",
+      "account_password": "high",
+      "email_outlook": "medium",
+      "software_request": "low",
+      "device_performance": "medium",
+      "hardware_damage": "high",
+      "printing": "low",
+      "collaboration_teams": "medium",
+      "other": "low"
+    },
+    "ticket_prefix": "INC",
+    "ticket_start_id": 1043
+  },
+  "kb": {
+    "confidence_threshold": 0.3,
+    "fallback_to_ticket": true
+  }
+}

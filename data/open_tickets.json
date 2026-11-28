@@ -1,0 +1,16 @@
+{
+  "open_tickets": [
+    {
+      "ticket_id": "INC-1042",
+      "employee_username": "rahul.m",
+      "employee_name": "Rahul Mehra",
+      "department": "Sales",
+      "issue_summary": "Outlook not syncing",
+      "category": "email_outlook",
+      "priority": "medium",
+      "status": "open",
+      "raised_at": "2026-11-27T09:15:00+05:30",
+      "notes": "Employee reports Outlook has not synced emails since yesterday morning. Affects Mac laptop."
+    }
+  ]
+}
